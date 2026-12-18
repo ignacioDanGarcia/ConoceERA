@@ -1,8 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="ERA">
-  <rect width="48" height="48" rx="11" fill="#c57d56"/>
-  <g fill="none" stroke="#292a25" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16.5 15.5H9.5V32.5H16.5M9.5 24H15.5"/>
-    <path d="M21 32.5V15.5H26a4.3 4.3 0 0 1 0 8.6H21M26.2 24.1L30 32.5"/>
-    <path d="M33 32.5L37.5 15.5L42 32.5M34.6 27H40.4"/>
-  </g>
+  <rect width="48" height="48" rx="15" fill="#264335"/>
+  <text x="24" y="33" text-anchor="middle" fill="#e3eadb" font-family="Arial, sans-serif" font-size="18" font-weight="750" letter-spacing="-0.72">ERA</text>
 </svg>

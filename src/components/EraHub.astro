@@ -11,7 +11,10 @@ const start = (300 - total) / 2;
 <svg class="era-hub" viewBox="0 0 300 220" role="img" aria-label="Esquema: el entorno ERA reúne aplicaciones como G-ERA y M-ERA, y se amplía con nuevas aplicaciones">
   <rect x="86" y="14" width="128" height="62" rx="14" class="era-hub__core" />
   <text x="150" y="42" text-anchor="middle" class="era-hub__core-title">ERA</text>
-  <text x="150" y="60" text-anchor="middle" class="era-hub__core-sub">Entorno de Recursos Académicos</text>
+  <text x="150" y="57" text-anchor="middle" class="era-hub__core-sub">
+    <tspan x="150" dy="0">Entorno de Recursos</tspan>
+    <tspan x="150" dy="10">Académicos</tspan>
+  </text>
   {tiles.map((tile, i) => {
     const x = start + i * (width + gap);
     return (

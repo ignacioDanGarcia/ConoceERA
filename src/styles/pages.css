@@ -215,8 +215,6 @@
 .not-found { text-align: center; padding-block: clamp(2rem, 1.5rem + 4vw, 4rem); }
 .not-found .btn-group { justify-content: center; }
 
-.figure-caption { font-size: var(--fs-caption); color: var(--ink-soft); }
-
 /* Plataforma ERA: esquema, tarjetas de aplicación y utilidades. */
 .era-hub { width: 100%; height: auto; }
 .era-hub__core { fill: var(--terracotta); }
@@ -228,8 +226,6 @@
 .era-hub__tile-title { font-family: var(--font-heading); font-size: 14px; font-weight: 700; fill: var(--green-800); }
 .era-hub__tile-sub { font-family: var(--font-body); font-size: 8.5px; font-weight: 700; fill: var(--ink-soft); }
 .era-hub__tile--future ~ text { fill: var(--on-dark-soft); }
-.hero .figure-caption { color: var(--on-dark-soft); text-align: center; margin-top: var(--space-2); }
-
 .section-more { margin: var(--space-4) 0 0; }
 .app-card { display: grid; gap: var(--space-3); align-content: start; border-top: 4px solid var(--green-800); }
 .app-card:nth-child(even) { border-top-color: var(--terracotta); }

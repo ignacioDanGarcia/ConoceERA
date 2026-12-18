@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import { APPS } from '../../config/apps.mjs';
+
+const principles = [
+  { icon: 'graduation-cap', title: 'Pensado para educación', text: 'Cada aplicación parte de tareas reales de la gestión académica: horarios, exámenes y lo que viene.' },
+  { icon: 'shield-check', title: 'Una propuesta, no una caja negra', text: 'Los resultados son propuestas de trabajo. La institución las revisa y decide cómo usarlas.' },
+  { icon: 'users', title: 'Espacio propio por institución', text: 'Cada institución trabaja con su información y su historial, de forma separada.' },
+  { icon: 'leaf', title: 'Crece de a una aplicación', text: 'El entorno está preparado para sumar nuevas aplicaciones sin cambiar lo que ya se usa.' },
+];
+---
+<BaseLayout path="/quienes-somos/">
+  <PageHero eyebrow="ERA" title="Quiénes somos" lead="ERA es el Entorno de Recursos Académicos: una plataforma institucional que reúne aplicaciones para instituciones educativas." />
+
+  <Section>
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Nuestro propósito" />
+        <p>Las instituciones educativas resuelven cada año tareas complejas con planillas, mensajes y papeles. ERA nace para ordenar ese trabajo con herramientas claras, hechas a la medida de la gestión académica.</p>
+        <p>En lugar de un único sistema que intente hacerlo todo, ERA ofrece un conjunto de aplicaciones especializadas que comparten identidad, forma de trabajo y servicio.</p>
+      </div>
+      <div>
+        <SectionHeading title="Cómo se organiza" />
+        <p>La plataforma se compone de aplicaciones independientes, cada una con una función concreta. Hoy están disponibles:</p>
+        <ul class="bullet-list">
+          {APPS.map((app) => <li><a class="text-link" href={app.path}>{app.name}</a>: {app.kicker.toLowerCase()}.</li>)}
+        </ul>
+        <p class="section-more">Se incorporarán otras aplicaciones a medida que estén listas.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <SectionHeading title="Cómo pensamos ERA" />
+    <div class="feature-grid feature-grid--4">
+      {principles.map((p) => <FeatureCard icon={p.icon} title={p.title} text={p.text} />)}
+    </div>
+  </Section>
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="Conocé las aplicaciones de ERA" />
+    <div class="btn-group">
+      <Button href="/aplicaciones/" variant="accent" size="lg">Ver aplicaciones</Button>
+      <a class="text-link" href="/contacto/">Contactarnos</a>
+    </div>
+  </Section>
+</BaseLayout>

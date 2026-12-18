@@ -1,0 +1,52 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/pages.css';
+import '../styles/print.css';
+import { seoFor } from '../config/seo.mjs';
+import { site } from '../config/site.mjs';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+// `path` es la ruta con barra final tal como aparece en src/config/seo.mjs (ROUTES es un arreglo).
+const { path, jsonLd = [] } = Astro.props;
+const r = seoFor(path);
+const base = (site.url ?? 'http://localhost:4321').replace(/\/$/, '');
+const canonical = `${base}${r.path}`;
+const ogImage = `${base}/og-default.png`;
+const robots = r.indexable ? 'index,follow' : 'noindex,nofollow';
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{r.title}</title>
+  <meta name="description" content={r.description} />
+  <meta name="robots" content={robots} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#38594a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content={site.brand.name} />
+  <meta property="og:title" content={r.ogTitle} />
+  <meta property="og:description" content={r.ogDescription} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={`${site.brand.name}: ${site.brand.tagline}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="/js/init.js" defer></script>
+  {jsonLd.map((data) => <JsonLd data={data} />)}
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <Header currentPath={r.path} />
+  <main id="contenido" tabindex="-1" class="site-main"><slot /></main>
+  <Footer />
+</body>
+</html>

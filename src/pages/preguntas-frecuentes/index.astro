@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import FaqList from '../../components/FaqList.astro';
+import { FAQ_GROUPS } from '../../content/faq.mjs';
+import { faqPageData } from '../../lib/jsonld.mjs';
+---
+<BaseLayout path="/preguntas-frecuentes/" jsonLd={[faqPageData()]}>
+  <PageHero title="Preguntas frecuentes" lead="Lo que suelen preguntar las instituciones antes de contratar." />
+
+  {FAQ_GROUPS.map((group, i) => (
+    <Section tone={i % 2 === 0 ? 'bg' : 'alt'} id={group.id} labelledby={`${group.id}-titulo`}>
+      <SectionHeading id={`${group.id}-titulo`} title={group.title} />
+      <FaqList ids={group.ids} />
+    </Section>
+  ))}
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="¿Te quedó alguna duda?" lead="Escribinos y te respondemos." />
+    <div class="btn-group">
+      <Button href="/contacto/" variant="onDark" size="lg">Contactar</Button>
+    </div>
+  </Section>
+</BaseLayout>

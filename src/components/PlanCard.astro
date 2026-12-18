@@ -1,0 +1,37 @@
+---
+// Tarjeta de un plan (§7.4). El precio sale de pricing.mjs; la promo solo aplica si está activa.
+import Button from './Button.astro';
+import { getPricing } from '../config/pricing.mjs';
+import { formatNumber, formatUsd } from '../lib/format.mjs';
+
+const { plan } = Astro.props;
+const { regularUsd, promoUsd } = getPricing(plan);
+const headingId = `plan-${plan.id}`;
+---
+<article class:list={['card', 'plan-card', plan.recommended && 'plan-card--recommended']} aria-labelledby={headingId}>
+  {plan.recommended && <span class="badge">Recomendado</span>}
+  <h3 id={headingId}>{plan.name}</h3>
+  <p class="plan-card__price">
+    {promoUsd !== null ? (
+      <>
+        <s>{formatUsd(regularUsd)}</s> <strong>{formatUsd(promoUsd)}</strong>
+      </>
+    ) : (
+      <strong>{formatUsd(regularUsd)}</strong>
+    )}
+  </p>
+  <p class="plan-card__period">por año, por institución y sede</p>
+  <ul class="plan-card__limits">
+    <li>Cursos: {formatNumber(plan.cursos)}</li>
+    <li>Materias: {formatNumber(plan.materias)}</li>
+    <li>Docentes: {formatNumber(plan.docentes)}</li>
+    <li>Módulos semanales: {formatNumber(plan.modulos)}</li>
+  </ul>
+  <p class="badge badge--soft">Todas las funciones incluidas</p>
+  {plan.recommended && (
+    <p class="plan-card__note">Pensado para colegios de aproximadamente 500 a 1.000 alumnos, si su estructura cumple los cuatro límites.</p>
+  )}
+  <Button href={`/contacto/?plan=${plan.id}`} variant={plan.recommended ? 'primary' : 'secondary'}>
+    Consultar plan {plan.name}
+  </Button>
+</article>

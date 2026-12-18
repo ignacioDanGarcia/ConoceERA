@@ -1,0 +1,5 @@
+---
+// Etiqueta corta sobre títulos (por ejemplo, «Lanzamiento»). Usa el acento de texto terracota-ink.
+const { tone = 'default' } = Astro.props;
+---
+<p class={`eyebrow eyebrow--${tone}`}><slot /></p>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+---
+<BaseLayout path="/404/">
+  <PageHero title="No encontramos esa página" lead="Puede que el enlace haya cambiado o tenga un error. Podés volver al inicio o conocer las aplicaciones." />
+
+  <Section>
+    <div class="btn-group">
+      <Button href="/" variant="primary">Ir al inicio</Button>
+      <Button href="/aplicaciones/" variant="secondary">Ver aplicaciones</Button>
+    </div>
+  </Section>
+</BaseLayout>

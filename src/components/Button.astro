@@ -1,0 +1,16 @@
+---
+// Botón o enlace con variantes de §4.8. Usa <a> si hay href, <button> si no.
+const { href, variant = 'primary', size, external = false, type = 'button', disabled = false, class: className = '' } = Astro.props;
+const classes = [
+  'btn',
+  `btn--${variant}`,
+  size === 'lg' ? 'btn--lg' : '',
+  className,
+].filter(Boolean).join(' ');
+const extra = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+{href ? (
+  <a class={classes} href={href} aria-disabled={disabled ? 'true' : undefined} {...extra}><slot /></a>
+) : (
+  <button class={classes} type={type} disabled={disabled}><slot /></button>
+)}

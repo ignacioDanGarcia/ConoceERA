@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Button from '../../../components/Button.astro';
+import Callout from '../../../components/Callout.astro';
+import FeatureCard from '../../../components/FeatureCard.astro';
+import StepList from '../../../components/StepList.astro';
+
+const benefits = [
+  { icon: 'graduation-cap', title: 'Mesas ordenadas', text: 'Una propuesta de fechas para las mesas de examen, a partir de lo que cargó la institución.' },
+  { icon: 'shield-check', title: 'Correlativas respetadas', text: 'Si dos materias relacionadas tienen inscriptos, la planificación respeta su orden.' },
+  { icon: 'users', title: 'Menos superposiciones', text: 'Procura que los alumnos puedan rendir sin que coincidan sus mesas.' },
+  { icon: 'file-down', title: 'Resultados para compartir', text: 'Calendario por mes, métricas, historial y descarga en PDF.' },
+];
+
+const features = [
+  { icon: 'layers', title: 'Catálogo compartido con G-ERA', text: 'Las materias se leen del catálogo activo de G-ERA, sin cargarlas dos veces.' },
+  { icon: 'sliders-horizontal', title: 'Correlativas por materia', text: 'Marcá qué materias deben rendirse antes y guardá la configuración.' },
+  { icon: 'file-spreadsheet', title: 'Inscripciones desde Excel', text: 'Un .xlsx de hasta 20 MiB con las columnas student_id y subject_id, validado antes de confirmar.' },
+  { icon: 'calendar-clock', title: 'Calendario de días disponibles', text: 'Elegí en el calendario uno o más días y generá la planificación.' },
+  { icon: 'table-2', title: 'Resumen y alertas', text: 'Cantidad de materias, alumnos, inscripciones y correlativas, con avisos si falta información.' },
+  { icon: 'history', title: 'Historial y PDF', text: 'Abrí una planificación guardada y descargá el resultado en PDF.' },
+];
+
+const steps = [
+  { title: 'Revisar materias y correlativas', text: 'Confirmás el catálogo activo y configurás las correlativas necesarias.' },
+  { title: 'Cargar inscripciones', text: 'Importás el Excel de inscripciones, lo validás y confirmás el reemplazo.' },
+  { title: 'Elegir los días', text: 'Marcás en el calendario los días disponibles para las mesas.' },
+  { title: 'Generar y revisar', text: 'Generás la planificación y revisás métricas, conflictos y materias sin inscriptos.' },
+];
+
+const metrics = [
+  'Alumnos sin conflictos.',
+  'Conflictos informados por la planificación.',
+  'Finales rendibles y efectividad del resultado.',
+  'Materias sin inscriptos, que no se planifican.',
+];
+---
+<BaseLayout path="/aplicaciones/m-era/">
+  <PageHero eyebrow="Aplicación de ERA · Mesas de exámenes" title="M-ERA: planificación de mesas de exámenes" lead="Organiza propuestas de fechas para las mesas a partir del catálogo, las correlativas y las inscripciones de la institución.">
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent">Solicitar información</Button>
+      <Button href="/planes/" variant="secondary">Ver planes</Button>
+    </div>
+  </PageHero>
+
+  <Section>
+    <SectionHeading eyebrow="Propósito" title="Planificar las mesas sin armar cada fecha a mano" lead="Cada período hay que ubicar muchas mesas respetando correlativas y evitando que los alumnos tengan dos al mismo tiempo. M-ERA ordena esa información y propone un calendario." />
+    <div class="feature-grid feature-grid--4">
+      {benefits.map((b) => <FeatureCard icon={b.icon} title={b.title} text={b.text} />)}
+    </div>
+  </Section>
+
+  <Section tone="alt" id="funcionalidades">
+    <SectionHeading eyebrow="Funcionalidades" title="Lo que podés hacer con M-ERA" />
+    <div class="feature-grid feature-grid--3">
+      {features.map((f) => <FeatureCard icon={f.icon} title={f.title} text={f.text} />)}
+    </div>
+  </Section>
+
+  <Section id="como-funciona">
+    <SectionHeading eyebrow="Cómo funciona" title="De las inscripciones al calendario, en cuatro pasos" />
+    <StepList steps={steps} />
+  </Section>
+
+  <Section tone="cream">
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Qué podés revisar en el resultado" />
+        <ul class="check-list">
+          {metrics.map((m) => <li>{m}</li>)}
+        </ul>
+        <p class="section-more">Si no se puede generar una planificación, el sistema orienta sobre qué revisar: inscripciones, días disponibles o correlativas.</p>
+      </div>
+      <Callout tone="info" title="Lo que M-ERA no hace">
+        <ul class="bullet-list bullet-list--warn">
+          <li>No importa materias: las lee del catálogo activo de G-ERA.</li>
+          <li>No comprueba si un alumno ya aprobó una correlativa; trabaja con las inscripciones cargadas.</li>
+          <li>La planificación es una propuesta que la institución revisa y decide cómo usar.</li>
+        </ul>
+      </Callout>
+    </div>
+  </Section>
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="¿Querés ver M-ERA en tu institución?" lead="Consultanos disponibilidad y condiciones de contratación." />
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent" size="lg">Solicitar información</Button>
+      <a class="text-link" href="/aplicaciones/g-era/">Conocer G-ERA</a>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+// Renderiza preguntas de FAQ en el orden de `ids` y resuelve los tokens de contenido.
+import FaqItem from './FaqItem.astro';
+import { FAQ } from '../content/faq.mjs';
+import { resolveTokens } from '../lib/faq-tokens.mjs';
+
+const { ids = [] } = Astro.props;
+const items = ids.map((id) => FAQ.find((item) => item.n === id)).filter(Boolean);
+---
+<div class="faq-list">
+  {items.map((item) => (
+    <FaqItem n={item.n} q={item.q} a={resolveTokens(item.a)} />
+  ))}
+</div>

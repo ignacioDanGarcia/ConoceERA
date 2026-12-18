@@ -1,0 +1,12 @@
+---
+// Lista numerada de pasos. El número es decorativo: la secuencia la da el <ol>.
+const { steps = [] } = Astro.props;
+---
+<ol class="step-list">
+  {steps.map((step) => (
+    <li class="step">
+      <h3 class="step__title">{step.title}</h3>
+      <p>{step.text}</p>
+    </li>
+  ))}
+</ol>

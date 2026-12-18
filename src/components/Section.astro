@@ -1,0 +1,9 @@
+---
+// Sección con tono de fondo (§8.2). El id y labelledby son opcionales.
+const { tone = 'bg', id, labelledby, class: className = '' } = Astro.props;
+const toneClass = tone === 'bg' ? '' : `section--${tone === 'alt' ? 'alt' : tone}`;
+const classes = ['section', toneClass, className].filter(Boolean).join(' ');
+---
+<section class={classes} id={id} aria-labelledby={labelledby}>
+  <div class="container"><slot /></div>
+</section>

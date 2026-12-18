@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import EraHub from '../components/EraHub.astro';
+import AppCard from '../components/AppCard.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import FaqList from '../components/FaqList.astro';
+import { APPS } from '../config/apps.mjs';
+import { organizationData, websiteData, softwareApplicationData } from '../lib/jsonld.mjs';
+import { resolveTokens } from '../lib/faq-tokens.mjs';
+
+const pillars = [
+  { icon: 'layers', title: 'Un entorno compartido', text: 'Las aplicaciones de ERA se piensan para convivir: cada institución trabaja en su propio espacio, con su información y su historial.' },
+  { icon: 'sliders-horizontal', title: 'Herramientas específicas', text: 'Cada aplicación resuelve una tarea concreta de la gestión académica, como los horarios o las mesas de examen.' },
+  { icon: 'building-2', title: 'Un servicio institucional', text: 'Planes anuales por institución, con alojamiento, mantenimiento, actualizaciones y soporte incluidos.' },
+];
+
+const trust = [
+  { icon: 'users', text: 'Sin cobro por alumno ni por usuario autorizado.' },
+  { icon: 'server', text: 'Alojamiento, mantenimiento y actualizaciones incluidos.' },
+  { icon: 'life-buoy', text: 'Soporte técnico incluido, con plazo objetivo de resolución de {{SOPORTE_PLAZO}}.' },
+  { icon: 'circle-check', text: 'Las mismas funciones en todos los planes: cambia la capacidad.' },
+];
+---
+<BaseLayout
+  path="/"
+  jsonLd={[organizationData(), websiteData(), ...APPS.map(softwareApplicationData)]}
+>
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">Entorno de Recursos Académicos</p>
+        <h1 id="hero-titulo">Un entorno de aplicaciones para la gestión académica</h1>
+        <p class="hero__lead">ERA reúne en una misma plataforma las herramientas que las instituciones educativas necesitan para organizar su trabajo: hoy horarios con G-ERA y mesas de exámenes con M-ERA.</p>
+        <div class="btn-group">
+          <Button href="/aplicaciones/" variant="accent" size="lg">Conocer las aplicaciones</Button>
+          <Button href="/planes/" variant="secondary" size="lg">Ver planes</Button>
+        </div>
+      </div>
+      <figure class="hero__figure">
+        <EraHub />
+        <figcaption class="figure-caption">Esquema ilustrativo del entorno ERA.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Section>
+    <SectionHeading eyebrow="Qué es ERA" title="Una plataforma, varias aplicaciones" lead="ERA (Entorno de Recursos Académicos) agrupa sistemas independientes que comparten una misma identidad y un mismo modo de trabajo con las instituciones." />
+    <div class="feature-grid feature-grid--3">
+      {pillars.map((p) => <FeatureCard icon={p.icon} title={p.title} text={p.text} />)}
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <SectionHeading eyebrow="Aplicaciones" title="Las herramientas disponibles hoy" lead="Cada aplicación tiene su propia página con funcionalidades y beneficios. Se irán sumando nuevas." />
+    <div class="grid grid--2">
+      {APPS.map((app) => <AppCard app={app} />)}
+    </div>
+    <p class="section-more"><a class="text-link" href="/aplicaciones/">Ver todas las aplicaciones</a></p>
+  </Section>
+
+  <Section>
+    <div class="two-col">
+      <div>
+        <SectionHeading eyebrow="Para instituciones" title="Un servicio con condiciones claras" />
+        <p>ERA se contrata como servicio anual por institución. Nos ocupamos del alojamiento, del mantenimiento y del soporte para que tu equipo se concentre en la gestión académica.</p>
+        <p><a class="text-link" href="/instituciones/">Conocer el servicio para instituciones</a></p>
+      </div>
+      <ul class="icon-list">
+        {trust.map((t) => (
+          <li>
+            <Icon name={t.icon} />
+            <span>{resolveTokens(t.text)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading title="Preguntas frecuentes" />
+    <FaqList ids={[1, 21, 4, 11, 16]} />
+    <p class="section-more"><a class="text-link" href="/preguntas-frecuentes/">Ver todas las preguntas</a></p>
+  </Section>
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="¿Querés conocer ERA en tu institución?" lead="Contanos cómo trabaja tu institución y te ayudamos a identificar las aplicaciones y el plan que corresponden." />
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent" size="lg">Solicitar información</Button>
+      <a class="text-link" href="/planes/#calculadora">Calcular mi plan</a>
+    </div>
+  </Section>
+</BaseLayout>

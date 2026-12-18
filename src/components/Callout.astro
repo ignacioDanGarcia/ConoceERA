@@ -1,0 +1,15 @@
+---
+// Aviso con icono y texto. Tonos: info (por defecto), warning, danger, success.
+import Icon from './Icon.astro';
+
+const { tone = 'info', title } = Astro.props;
+const variant = { info: '', warning: 'callout--warning', danger: 'callout--danger', success: 'callout--success' }[tone] ?? '';
+const iconName = tone === 'warning' || tone === 'danger' ? 'triangle-alert' : tone === 'success' ? 'circle-check' : 'info';
+---
+<div class={['callout', variant].filter(Boolean).join(' ')} role="note">
+  <Icon name={iconName} class="callout__icon" />
+  <div>
+    {title && <p><strong>{title}</strong></p>}
+    <slot />
+  </div>
+</div>

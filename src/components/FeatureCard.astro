@@ -1,0 +1,11 @@
+---
+import Card from './Card.astro';
+import Icon from './Icon.astro';
+
+const { icon, title, text } = Astro.props;
+---
+<Card class="feature-card">
+  <span class="feature-card__icon"><Icon name={icon} /></span>
+  <h3>{title}</h3>
+  <p>{text}</p>
+</Card>

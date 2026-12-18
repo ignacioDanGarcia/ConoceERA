@@ -1,0 +1,28 @@
+---
+// Calculadora de plan (§7.4, §9.8). La lógica está en src/scripts/calculator.mjs.
+const fields = [
+  { id: 'calc-cursos', name: 'cursos', label: 'Cursos', help: 'Cada división con horario propio, por ejemplo 1.º A.' },
+  { id: 'calc-materias', name: 'materias', label: 'Materias', help: 'Asignaturas distintas del catálogo. Una materia que se dicta en varios cursos cuenta una vez.' },
+  { id: 'calc-docentes', name: 'docentes', label: 'Docentes', help: 'Personas distintas incluidas en la planificación.' },
+  { id: 'calc-modulos', name: 'modulos', label: 'Módulos semanales', help: 'Suma de los módulos semanales de todos los cursos.' },
+];
+---
+<div class="calculator">
+  <form id="calc-form" class="calculator__form" novalidate>
+    {fields.map((f) => (
+      <div class="field">
+        <label for={f.id}>{f.label}</label>
+        <input class="input" type="text" inputmode="numeric" id={f.id} name={f.name} aria-describedby={`${f.id}-help`} />
+        <p class="field__help" id={`${f.id}-help`}>{f.help}</p>
+      </div>
+    ))}
+    <button class="btn btn--primary" type="submit">Calcular mi plan</button>
+  </form>
+  <div id="calc-error" class="callout callout--danger" role="alert" hidden></div>
+  <div id="calc-result" class="calculator__result" aria-live="polite"></div>
+  <p class="field__help">Este cálculo es orientativo. El plan definitivo se confirma al contratar.</p>
+</div>
+
+<script>
+  import '../scripts/calculator.mjs';
+</script>

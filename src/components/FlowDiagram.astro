@@ -1,0 +1,21 @@
+---
+// Diagrama de seis pasos (§7.2). El detalle se lee en la lista de pasos de la página.
+const steps = ['Excel', 'Validación', 'Confirmación', 'Restricciones', 'Generación', 'Vistas, PDF e historial'];
+const width = 150;
+const gap = 26;
+const total = steps.length * width + (steps.length - 1) * gap;
+---
+<svg class="flow-diagram" viewBox={`0 0 ${total} 96`} role="img" aria-label="Recorrido: Excel, validación, confirmación, restricciones, generación y vistas, PDF e historial">
+  {steps.map((label, i) => {
+    const x = i * (width + gap);
+    return (
+      <g>
+        <rect x={x} y="8" width={width} height="56" rx="12" class="flow-diagram__node" />
+        <text x={x + width / 2} y="41" text-anchor="middle" class="flow-diagram__label">{label}</text>
+        {i < steps.length - 1 && (
+          <path d={`M${x + width + 4} 36 L${x + width + gap - 4} 36`} class="flow-diagram__arrow" />
+        )}
+      </g>
+    );
+  })}
+</svg>

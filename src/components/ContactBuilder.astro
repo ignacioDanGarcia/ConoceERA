@@ -1,0 +1,79 @@
+---
+// Armador de mensaje (§7.7, §9.9). Sin backend: el mensaje se arma en el navegador.
+import { PLANS } from '../config/pricing.mjs';
+import { APPS } from '../config/apps.mjs';
+import { site, hasContactChannel } from '../config/site.mjs';
+import Callout from './Callout.astro';
+
+const channel = hasContactChannel();
+const cargos = ['Dirección', 'Representante legal', 'Secretaría académica', 'Coordinación', 'Otro'];
+const numeric = [
+  { id: 'ct-cursos', name: 'cursos', label: 'Cursos (aproximado)' },
+  { id: 'ct-materias', name: 'materias', label: 'Materias (aproximado)' },
+  { id: 'ct-docentes', name: 'docentes', label: 'Docentes (aproximado)' },
+  { id: 'ct-modulos', name: 'modulos', label: 'Módulos semanales (aproximado)' },
+];
+---
+{channel ? (
+  <div class="js-only">
+    <form id="contact-form" class="contact-form" novalidate data-email={site.contact.email ?? ''} data-whatsapp={site.contact.whatsapp ?? ''}>
+      <div class="field">
+        <label for="ct-institucion">Nombre de la institución (obligatorio)</label>
+        <input class="input" id="ct-institucion" name="institucion" type="text" required autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="ct-nombre">Tu nombre y apellido (obligatorio)</label>
+        <input class="input" id="ct-nombre" name="nombre" type="text" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="ct-cargo">Tu cargo</label>
+        <select class="select" id="ct-cargo" name="cargo">
+          <option value="">Elegí una opción</option>
+          {cargos.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="ct-app">Aplicación de interés</label>
+        <select class="select" id="ct-app" name="app">
+          <option value="">ERA en general</option>
+          {APPS.map((a) => <option value={a.id}>{a.name}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="ct-plan">Plan de interés</label>
+        <select class="select" id="ct-plan" name="plan">
+          <option value="">Todavía no lo sé</option>
+          {PLANS.map((p) => <option value={p.id}>{p.name}</option>)}
+        </select>
+      </div>
+      {numeric.map((f) => (
+        <div class="field">
+          <label for={f.id}>{f.label}</label>
+          <input class="input" id={f.id} name={f.name} type="text" inputmode="numeric" />
+        </div>
+      ))}
+      <div class="field">
+        <label for="ct-mensaje">Mensaje (opcional)</label>
+        <textarea class="textarea" id="ct-mensaje" name="mensaje" rows="4"></textarea>
+        <p class="field__help">No incluyas datos personales de alumnos.</p>
+      </div>
+      <div class="btn-group">
+        {site.contact.email && <button class="btn btn--primary" type="button" data-action="mail">Preparar correo</button>}
+        {site.contact.whatsapp && <button class="btn btn--secondary" type="button" data-action="whatsapp">Abrir WhatsApp</button>}
+        <button class="btn btn--link" type="button" data-action="copy">Copiar mensaje</button>
+      </div>
+      <p id="contact-error" class="callout callout--danger" role="alert" hidden></p>
+      <p id="contact-status" class="field__help" aria-live="polite"></p>
+    </form>
+  </div>
+  <noscript>
+    <p class="callout">Para usar el armador de mensajes, activá JavaScript.</p>
+  </noscript>
+  <script>
+    import '../scripts/contact-builder.mjs';
+  </script>
+) : (
+  <Callout tone="warning" title="Canales en preparación">
+    Estamos terminando de habilitar los canales de contacto. Volvé a visitar esta página en los próximos días.
+  </Callout>
+)}

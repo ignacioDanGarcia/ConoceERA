@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+
+const { n, q, a } = Astro.props;
+---
+<details class="faq-item" id={`faq-${n}`}>
+  <summary>
+    <span>{q}</span>
+    <Icon name="chevron-down" class="faq-item__chevron" />
+  </summary>
+  <div class="faq-item__body"><p>{a}</p></div>
+</details>

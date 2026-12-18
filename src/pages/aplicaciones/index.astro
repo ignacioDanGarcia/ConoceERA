@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import AppCard from '../../components/AppCard.astro';
+import Icon from '../../components/Icon.astro';
+import { APPS } from '../../config/apps.mjs';
+---
+<BaseLayout path="/aplicaciones/">
+  <PageHero eyebrow="Plataforma ERA" title="Aplicaciones de ERA" lead="Cada aplicación resuelve una tarea de la gestión académica y comparte el mismo entorno institucional." />
+
+  <Section>
+    <div class="grid grid--2">
+      {APPS.map((app) => <AppCard app={app} headingLevel={2} />)}
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Qué tienen en común" />
+        <ul class="icon-list">
+          <li><Icon name="layers" /><span>Un espacio de trabajo propio para cada institución.</span></li>
+          <li><Icon name="file-spreadsheet" /><span>Carga de datos desde Excel, validada antes de guardar.</span></li>
+          <li><Icon name="file-down" /><span>Resultados que se consultan, se guardan en un historial y se descargan en PDF.</span></li>
+        </ul>
+      </div>
+      <div>
+        <SectionHeading title="Y seguirá creciendo" />
+        <p>ERA está pensado para incorporar nuevas aplicaciones sin rediseñar lo existente. Cuando haya novedades, aparecerán en esta sección.</p>
+        <Button href="/contacto/" variant="secondary">Consultar por una necesidad</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

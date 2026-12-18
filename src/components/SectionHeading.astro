@@ -1,0 +1,9 @@
+---
+// Encabezado de sección: eyebrow opcional, H2 y lead opcional (§8.2).
+const { eyebrow, title, lead, align = 'start', id } = Astro.props;
+---
+<header class:list={['section-heading', `section-heading--${align}`]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={id}>{title}</h2>
+  {lead && <p class="section-heading__lead">{lead}</p>}
+</header>

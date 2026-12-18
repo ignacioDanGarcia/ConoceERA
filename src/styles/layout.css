@@ -1,0 +1,446 @@
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.section--tight {
+  padding-block: var(--space-4);
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.section--dark {
+  background: var(--forest-900);
+  color: var(--on-dark);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3 {
+  color: var(--paper);
+}
+
+.stack > * + * {
+  margin-top: var(--space-4);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+.grid--2,
+.grid--3 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.site-main {
+  min-height: 60vh;
+}
+
+.page-hero {
+  padding-block: var(--space-6) var(--space-5);
+  background: linear-gradient(180deg, var(--green-200), var(--bg));
+  border-bottom: 1px solid var(--green-300);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page-hero__lead {
+  font-size: var(--fs-lead);
+  color: var(--ink-soft);
+  max-width: var(--measure);
+  margin-bottom: var(--space-4);
+}
+
+.page-hero .btn-group {
+  margin-top: var(--space-2);
+}
+
+.site-footer {
+  background: var(--forest-900);
+  color: var(--on-dark-soft);
+  padding-block: var(--space-6) var(--space-4);
+  border-top: 4px solid var(--terracotta);
+  font-size: var(--fs-small);
+}
+
+.site-footer a {
+  color: var(--paper);
+}
+
+.footer__tagline {
+  margin-top: var(--space-3);
+}
+
+.footer__links,
+.footer__contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(184 207 189 / 25%);
+  font-size: var(--fs-caption);
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+.site-footer h2 {
+  color: var(--paper);
+  font-size: 1rem;
+  color: var(--peach);
+  margin-bottom: var(--space-3);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1.4fr 1fr 0.8fr;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--green-300);
+}
+
+@supports (backdrop-filter: blur(6px)) {
+  .site-header {
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
+
+.icon-wrap {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--earth-800);
+}
+
+.eyebrow--accent,
+.page-hero .eyebrow,
+.section-heading .eyebrow {
+  color: var(--terracotta-ink);
+}
+
+.eyebrow--legacy {
+  color: var(--terracotta-ink);
+}
+
+.section-heading {
+  margin-bottom: var(--space-5);
+  max-width: var(--measure);
+}
+
+.section-heading--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-heading__lead {
+  font-size: var(--fs-lead);
+  color: var(--ink-soft);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--green-800);
+}
+
+/* Isotipo armado con texto, igual que .era-brand__mark en la app ERA. */
+.logo__mark,
+.app-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #264335;
+  color: #e3eadb;
+  font-family: var(--font-body);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.logo__mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  font-size: 0.85rem;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo__name {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.logo__parent {
+  display: none;
+  font-size: var(--fs-caption);
+  color: var(--ink-soft);
+}
+
+.logo--onDark {
+  color: var(--paper);
+}
+
+.logo--onDark .logo__parent {
+  color: var(--on-dark-soft);
+}
+
+@media (min-width: 80rem) {
+  .logo__parent {
+    display: block;
+  }
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.site-nav__cta {
+  min-height: 2.5rem;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.9375rem;
+}
+
+/* Tablet y celular: sin botón de menú. Logo arriba y enlaces siempre visibles en una barra de píldoras debajo. */
+@media (max-width: 63.99rem) {
+  .site-header {
+    position: static;
+  }
+
+  .site-header__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .site-nav__cta,
+  .subnav {
+    display: none;
+  }
+
+  .nav-list {
+    width: 100%;
+    justify-content: center;
+    gap: var(--space-1);
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--green-100);
+    background-image: none;
+    font-size: 0.875rem;
+  }
+
+  .nav-list a:hover,
+  .nav-list a[aria-current="page"],
+  .nav-list a[aria-current="true"] {
+    background: var(--green-800);
+    color: var(--paper);
+  }
+}
+
+/* Escritorio: navegación horizontal tradicional. */
+@media (min-width: 64rem) {
+  .site-nav {
+    flex-wrap: nowrap;
+  }
+
+  .nav-list {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  padding-block: var(--space-2);
+  background-image: linear-gradient(var(--terracotta), var(--terracotta));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.nav-list a:hover {
+  color: var(--green-800);
+  background-size: 100% 2px;
+}
+
+.nav-list a[aria-current="page"],
+.nav-list a[aria-current="true"] {
+  color: var(--green-800);
+  background-size: 100% 3px;
+}
+
+/* Submenú de Aplicaciones: se genera desde apps.mjs. */
+.has-sub {
+  position: relative;
+}
+
+.subnav {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-4);
+}
+
+.subnav a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  font-size: 0.9rem;
+}
+
+.subnav a strong {
+  display: block;
+  color: var(--forest-800);
+}
+
+.subnav a span {
+  display: block;
+  font-weight: 400;
+  font-size: var(--fs-caption);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 64rem) {
+  .subnav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: calc(var(--space-3) * -1);
+    min-width: 17rem;
+    padding: var(--space-2);
+    background: var(--paper);
+    border: 1px solid var(--green-300);
+    border-top: 3px solid var(--terracotta);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    white-space: normal;
+  }
+
+  .has-sub:hover > .subnav,
+  .has-sub:focus-within > .subnav {
+    display: block;
+  }
+
+  .subnav a:hover,
+  .subnav a[aria-current="page"] {
+    background: var(--green-100);
+    border-radius: var(--radius-sm);
+  }
+}
+
+.prose-list {
+  padding-left: var(--space-5);
+}

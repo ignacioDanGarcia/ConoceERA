@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+import StepList from '../../components/StepList.astro';
+import { resolveTokens } from '../../lib/faq-tokens.mjs';
+
+const soporte = (text) => resolveTokens(text);
+
+const included = [
+  { icon: 'graduation-cap', title: 'Acceso a las aplicaciones', text: 'Ingreso con cuenta institucional. Hoy los planes cubren G-ERA; para M-ERA se consultan las condiciones.' },
+  { icon: 'server', title: 'Alojamiento', text: 'La información se aloja en el servicio: no necesitás instalar ni mantener servidores.' },
+  { icon: 'refresh-cw', title: 'Mantenimiento y actualizaciones', text: 'Nos ocupamos de que el sistema siga funcionando y de las actualizaciones generales.' },
+  { icon: 'life-buoy', title: 'Soporte técnico', text: soporte('Atención de incidencias con plazo objetivo de {{SOPORTE_PLAZO}}.') },
+  { icon: 'users', title: 'Usuarios autorizados', text: 'Sin cobro adicional por usuario.' },
+  { icon: 'shield-check', title: 'Espacio propio', text: 'Cada institución trabaja con su propia información y su historial.' },
+];
+
+const audience = [
+  { icon: 'building-2', title: 'Dirección y representantes legales', text: 'Una visión clara de cómo se organiza el trabajo académico.' },
+  { icon: 'file-spreadsheet', title: 'Secretaría académica', text: 'Datos de docentes, materias, cursos e inscripciones ordenados en un solo lugar.' },
+  { icon: 'sliders-horizontal', title: 'Coordinación', text: 'Restricciones, correlativas y disponibilidades cargadas y a la vista.' },
+  { icon: 'calendar-clock', title: 'Equipos de organización escolar', text: 'Menos cruces entre planillas y un historial de planificaciones.' },
+];
+
+const steps = [
+  { title: 'Nos contás tu institución', text: 'Cursos, materias, docentes y módulos semanales.' },
+  { title: 'Identificamos el plan', text: 'Y coordinamos una demostración.' },
+  { title: 'Acordamos las condiciones', text: 'La facturación y el alta del servicio.' },
+];
+---
+<BaseLayout path="/instituciones/">
+  <PageHero eyebrow="Propuesta de servicio" title="ERA para instituciones educativas" lead="Un servicio anual, por institución y sede, con alojamiento, mantenimiento y soporte incluidos." />
+
+  <Section>
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Alcance del servicio" />
+        <p>Cada plan corresponde a una institución y a una única sede. Cada institución trabaja en su propio espacio, con su información y su historial.</p>
+        <p>Las aplicaciones de ERA se contratan como parte de un mismo servicio institucional. <a class="text-link" href="/aplicaciones/">Ver aplicaciones</a>.</p>
+      </div>
+      <div>
+        <SectionHeading title="Soporte" />
+        <p>{soporte('Atendemos y resolvemos las incidencias dentro de un plazo objetivo de {{SOPORTE_PLAZO}}. No ofrecemos asistencia las 24 horas del día.')}</p>
+        <p>Antes de consultar, anotá qué pantalla estabas usando, qué acción elegiste y el mensaje que apareció. No envíes contraseñas ni datos personales de alumnos.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <SectionHeading title="Qué incluye" />
+    <div class="feature-grid feature-grid--3">
+      {included.map((item) => <FeatureCard icon={item.icon} title={item.title} text={item.text} />)}
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading title="Pensado para" />
+    <div class="feature-grid feature-grid--4">
+      {audience.map((item) => <FeatureCard icon={item.icon} title={item.title} text={item.text} />)}
+    </div>
+  </Section>
+
+  <Section tone="cream">
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Cómo se contrata" />
+        <StepList steps={steps} />
+      </div>
+      <div>
+        <SectionHeading title="A medida" lead="Personalizaciones exclusivas, módulos nuevos, integraciones especiales y migraciones complejas no forman parte del plan y se cotizan aparte. Contanos qué necesitás." />
+        <Button href="/contacto/" variant="secondary">Escribinos</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="Veamos si ERA se ajusta a tu institución" />
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent" size="lg">Solicitar información</Button>
+    </div>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+// Ilustración esquemática del entorno ERA: un núcleo y sus aplicaciones. No es una captura del sistema.
+import { APPS } from '../config/apps.mjs';
+
+const tiles = [...APPS.map((a) => ({ label: a.name, sub: a.short, future: false })), { label: 'Nuevas', sub: 'aplicaciones', future: true }];
+const width = 78;
+const gap = 12;
+const total = tiles.length * width + (tiles.length - 1) * gap;
+const start = (300 - total) / 2;
+---
+<svg class="era-hub" viewBox="0 0 300 220" role="img" aria-label="Esquema: el entorno ERA reúne aplicaciones como G-ERA y M-ERA, y se amplía con nuevas aplicaciones">
+  <rect x="86" y="14" width="128" height="62" rx="14" class="era-hub__core" />
+  <text x="150" y="42" text-anchor="middle" class="era-hub__core-title">ERA</text>
+  <text x="150" y="60" text-anchor="middle" class="era-hub__core-sub">Entorno de Recursos Académicos</text>
+  {tiles.map((tile, i) => {
+    const x = start + i * (width + gap);
+    return (
+      <g>
+        <path d={`M150 76 V104 H${x + width / 2} V132`} class="era-hub__link" />
+        <rect x={x} y="132" width={width} height="70" rx="12" class:list={['era-hub__tile', tile.future && 'era-hub__tile--future']} />
+        <text x={x + width / 2} y="162" text-anchor="middle" class="era-hub__tile-title">{tile.label}</text>
+        <text x={x + width / 2} y="180" text-anchor="middle" class="era-hub__tile-sub">{tile.sub}</text>
+      </g>
+    );
+  })}
+</svg>

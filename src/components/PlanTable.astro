@@ -1,0 +1,38 @@
+---
+// Tabla comparativa de planes (§7.4). Solo en escritorio: en móvil la reemplazan las tarjetas.
+import { PLANS } from '../config/pricing.mjs';
+import { formatNumber, formatUsd } from '../lib/format.mjs';
+
+const rows = [
+  { label: 'Cursos', value: (p) => formatNumber(p.cursos) },
+  { label: 'Materias', value: (p) => formatNumber(p.materias) },
+  { label: 'Docentes', value: (p) => formatNumber(p.docentes) },
+  { label: 'Módulos semanales', value: (p) => formatNumber(p.modulos) },
+  { label: 'Precio anual', value: (p) => formatUsd(p.priceUsd) },
+];
+---
+<div class="plan-table-wrap">
+  <table class="plan-table">
+    <caption class="visually-hidden">Comparación de los planes de G-ERA: límites y precio anual</caption>
+    <thead>
+      <tr>
+        <th scope="col">Límite</th>
+        {PLANS.map((plan) => (
+          <th scope="col" class:list={[plan.recommended && 'is-recommended']}>
+            {plan.name}{plan.recommended && <span class="badge badge--small">Recomendado</span>}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          {PLANS.map((plan) => (
+            <td class:list={[plan.recommended && 'is-recommended']}>{row.value(plan)}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

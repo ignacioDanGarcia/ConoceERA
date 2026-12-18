@@ -1,0 +1,13 @@
+---
+// Icono Lucide inline. Los SVG se copian con `npm run icons`.
+const icons = import.meta.glob('../assets/icons/*.svg', { eager: true, query: '?raw', import: 'default' });
+
+const { name, label, class: className = '' } = Astro.props;
+const svg = icons[`../assets/icons/${name}.svg`];
+if (!svg) throw new Error(`Icono no encontrado: ${name}. Ejecutar npm run icons y revisar la lista de §4.8.`);
+const html = svg.replace(/<!--[\s\S]*?-->/, '').replace(/\sclass="[^"]*"/, '')
+  .replace(/<svg\b/, `<svg class="icon ${className}"`)
+  .replace(/\swidth="[^"]*"/, '').replace(/\sheight="[^"]*"/, '');
+const aria = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true', focusable: 'false' };
+---
+<span class="icon-wrap" {...aria} set:html={html} />

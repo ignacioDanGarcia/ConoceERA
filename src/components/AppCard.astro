@@ -1,0 +1,21 @@
+---
+// Tarjeta de aplicación para listados. Se alimenta de src/config/apps.mjs.
+import Icon from './Icon.astro';
+
+const { app, headingLevel = 3 } = Astro.props;
+const Tag = `h${headingLevel}`;
+---
+<article class="card app-card">
+  <div class="app-card__head">
+    <span class="app-card__icon" aria-hidden="true">{app.name.charAt(0)}</span>
+    <div>
+      <Tag class="app-card__name">{app.name}</Tag>
+      <p class="app-card__kicker">{app.kicker}</p>
+    </div>
+  </div>
+  <p>{app.summary}</p>
+  <ul class="app-card__list">
+    {app.highlights.map((h) => <li>{h}</li>)}
+  </ul>
+  <a class="btn btn--secondary app-card__cta" href={app.path}>Conocer {app.name}<Icon name="arrow-right" /></a>
+</article>

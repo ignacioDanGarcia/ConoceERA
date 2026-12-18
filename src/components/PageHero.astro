@@ -1,0 +1,14 @@
+---
+// Cabecera de página interna: H1 + lead opcional (§8.3).
+import Eyebrow from './Eyebrow.astro';
+
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+    <h1>{title}</h1>
+    {lead && <p class="page-hero__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

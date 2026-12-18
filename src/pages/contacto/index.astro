@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactBuilder from '../../components/ContactBuilder.astro';
+import { site } from '../../config/site.mjs';
+
+const otherChannels = [
+  site.contact.email ? { label: 'Correo', value: site.contact.email, href: `mailto:${site.contact.email}` } : null,
+  site.contact.whatsapp ? { label: 'WhatsApp', value: site.contact.whatsapp, href: `https://wa.me/${site.contact.whatsapp}` } : null,
+].filter(Boolean);
+---
+<BaseLayout path="/contacto/">
+  <PageHero eyebrow="Contacto" title="Solicitá información sobre ERA" lead="Contanos cómo es tu institución y qué aplicaciones te interesan, y coordinemos una consulta o una demostración." />
+
+  <Section>
+    <ContactBuilder />
+  </Section>
+
+  {otherChannels.length > 0 && (
+    <Section tone="alt">
+      <SectionHeading title="Otras formas de contacto" />
+      <ul class="bullet-list">
+        {otherChannels.map((c) => (
+          <li>{c.label}: <a class="text-link" href={c.href}>{c.value}</a></li>
+        ))}
+      </ul>
+    </Section>
+  )}
+</BaseLayout>

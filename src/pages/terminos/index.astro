@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import PageHero from '../../components/PageHero.astro';
+import Callout from '../../components/Callout.astro';
+
+const draftNotice = 'Borrador en revisión. Este texto todavía no fue validado.';
+const pending = '[Pendiente de validación legal]';
+
+const terms = [
+  { title: '1. Objeto del sitio', text: pending },
+  { title: '2. Planes y precios', text: `${pending} Los precios son referenciales; el contrato es aparte.` },
+  { title: '3. Propiedad intelectual', text: pending },
+  { title: '4. Enlaces a terceros', text: pending },
+  { title: '5. Limitación de responsabilidad', text: pending },
+  { title: '6. Ley aplicable y jurisdicción', text: pending },
+  { title: '7. Contacto', text: pending },
+];
+---
+<BaseLayout path="/terminos/">
+  <PageHero title="Términos y condiciones" />
+
+  <Section>
+    <Callout tone="warning" title="Borrador">{draftNotice}</Callout>
+    {terms.map((s) => (
+      <div class="legal-block">
+        <h2>{s.title}</h2>
+        <p>{s.text}</p>
+      </div>
+    ))}
+  </Section>
+</BaseLayout>

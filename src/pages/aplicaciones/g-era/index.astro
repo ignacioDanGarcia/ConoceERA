@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Button from '../../../components/Button.astro';
+import Callout from '../../../components/Callout.astro';
+import FeatureCard from '../../../components/FeatureCard.astro';
+import StepList from '../../../components/StepList.astro';
+import { Image } from 'astro:assets';
+import capturaPlanificacion from '../../../assets/capturas/g-era-planificacion.png';
+
+const benefits = [
+  { icon: 'layers', title: 'Todo en un mismo lugar', text: 'Cursos, materias, docentes y disponibilidades en un único espacio, en lugar de planillas sueltas.' },
+  { icon: 'sliders-horizontal', title: 'Restricciones bajo control', text: 'Marcás cuándo no está disponible cada docente o curso y el sistema lo respeta al generar.' },
+  { icon: 'calendar-clock', title: 'Una propuesta completa', text: 'Calcula una planificación para toda la institución. Puede demorar algunos minutos.' },
+  { icon: 'history', title: 'Historial y PDF', text: 'Cada planificación queda guardada y se puede descargar por curso, docente o año.' },
+];
+
+const groups = [
+  { title: 'Datos y carga', items: [
+    { icon: 'file-spreadsheet', title: 'Importación desde Excel', text: 'Un archivo .xlsx de hasta 20 MiB con cinco columnas. Se muestra un resumen y se marcan las filas con errores antes de guardar.' },
+    { icon: 'shield-check', title: 'Reemplazo con confirmación', text: 'Reemplazar los datos requiere confirmación explícita; el historial de planificaciones se conserva.' },
+    { icon: 'users', title: 'Docentes, materias y cursos', text: 'Buscá, editá y habilitá o deshabilitá docentes para la planificación. Panel de resumen incluido.' },
+  ] },
+  { title: 'Disponibilidad y restricciones', items: [
+    { icon: 'calendar-x', title: 'Indisponibilidad por día y bloque', text: 'Marcá en una grilla cuándo no pueden asistir los docentes ni tener clases los cursos.' },
+    { icon: 'sliders-horizontal', title: 'Días y bloques configurables', text: 'Hasta 7 días y hasta 20 bloques por día.' },
+    { icon: 'layers', title: 'Materias simultáneas', text: 'Indicá qué materias deben dictarse en el mismo horario.' },
+  ] },
+  { title: 'Generación y resultados', items: [
+    { icon: 'table-2', title: 'Vistas por curso, docente y año', text: 'El mismo horario desde cada punto de vista, con leyenda de colores.' },
+    { icon: 'file-down', title: 'Descarga en PDF', text: 'Todo el horario o la vista de un curso, un docente o un año.' },
+    { icon: 'triangle-alert', title: 'Aviso cuando no hay solución', text: 'Si los datos no admiten un horario, el sistema lo informa para que puedas corregirlos.' },
+  ] },
+];
+
+const steps = [
+  { title: 'Preparar el Excel', text: 'Columnas Profesor, Materia, Cant_Horas, Curso y GrupoSimultaneo (esta última puede quedar vacía). Hay una plantilla de ejemplo.' },
+  { title: 'Importar y confirmar', text: 'Revisás el resumen, corregís errores si los hay y confirmás con una casilla de verificación.' },
+  { title: 'Configurar restricciones', text: 'Definís días y bloques y marcás las indisponibilidades de docentes y cursos.' },
+  { title: 'Generar y consultar', text: 'Generás la planificación, la mirás por curso, docente o año, y descargás el PDF.' },
+];
+
+const considered = [
+  'Cada materia recibe todas las horas asignadas.',
+  'Un docente no está en dos clases al mismo tiempo.',
+  'Se respetan las indisponibilidades de docentes y cursos.',
+  'Las clases de cada curso comienzan desde la primera hora, sin huecos.',
+  'Las horas de una misma materia en un día van seguidas.',
+  'Las materias simultáneas se dictan en el mismo horario.',
+];
+---
+<BaseLayout path="/aplicaciones/g-era/">
+  <PageHero eyebrow="Aplicación de ERA · Gestión de Horarios Educativos" title="G-ERA: gestión de horarios educativos" lead="Reúne docentes, materias, cursos y disponibilidades, y genera una propuesta de horarios para toda la institución. Vos la revisás y decidís.">
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent">Solicitar una demostración</Button>
+      <Button href="/planes/" variant="secondary">Ver planes</Button>
+    </div>
+  </PageHero>
+
+  <Section>
+    <SectionHeading eyebrow="Propósito" title="Armar horarios sin cruzar planillas" lead="Cada docente tiene días en los que no puede asistir, cada curso necesita las horas de cada materia y nadie puede estar en dos aulas a la vez. G-ERA ordena esas condiciones en un solo lugar." />
+    <div class="feature-grid feature-grid--4">
+      {benefits.map((b) => <FeatureCard icon={b.icon} title={b.title} text={b.text} />)}
+    </div>
+  </Section>
+
+  <Section tone="alt" id="funcionalidades">
+    <SectionHeading eyebrow="Funcionalidades" title="Lo que podés hacer con G-ERA" />
+    <div class="feature-groups">
+      {groups.map((group) => (
+        <div class="feature-group">
+          <h3 class="feature-group__title">{group.title}</h3>
+          <div class="feature-grid feature-grid--3">
+            {group.items.map((item) => <FeatureCard icon={item.icon} title={item.title} text={item.text} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="como-funciona">
+    <SectionHeading eyebrow="Cómo funciona" title="De tus datos al horario, en cuatro pasos" />
+    <StepList steps={steps} />
+    <figure class="capture-figure">
+      <Image src={capturaPlanificacion} alt="Pantalla de configuración de planificación de G-ERA, sin datos cargados, con las opciones Importar Excel, Configurar horario y Generar Planificación." width={960} height={571} loading="lazy" />
+      <figcaption>Captura real de G-ERA.</figcaption>
+    </figure>
+  </Section>
+
+  <Section tone="cream">
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Qué tiene en cuenta al generar" />
+        <ul class="check-list">
+          {considered.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="section-more">Cuando es posible, también procura reducir huecos y días de asistencia de cada docente, y repartir cada materia a lo largo de la semana.</p>
+      </div>
+      <Callout tone="info" title="Lo que G-ERA no hace">
+        <ul class="bullet-list bullet-list--warn">
+          <li>No garantiza que siempre exista un horario posible: depende de los datos y restricciones cargados.</li>
+          <li>No reemplaza las decisiones de la institución: la planificación es una propuesta para revisar.</li>
+        </ul>
+      </Callout>
+    </div>
+  </Section>
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="¿Querés verlo con los datos de tu institución?" />
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent" size="lg">Solicitar una demostración</Button>
+      <a class="text-link" href="/aplicaciones/m-era/">Conocer M-ERA</a>
+    </div>
+  </Section>
+</BaseLayout>

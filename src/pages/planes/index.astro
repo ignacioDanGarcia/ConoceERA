@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import Callout from '../../components/Callout.astro';
+import Button from '../../components/Button.astro';
+import PromoBanner from '../../components/PromoBanner.astro';
+import PlanCalculator from '../../components/PlanCalculator.astro';
+import PlanCard from '../../components/PlanCard.astro';
+import PlanTable from '../../components/PlanTable.astro';
+import FaqList from '../../components/FaqList.astro';
+import { PLANS } from '../../config/pricing.mjs';
+import { recommendPlan } from '../../lib/plan-calculator.mjs';
+import { formatNumber } from '../../lib/format.mjs';
+
+const included = [
+  'Acceso a G-ERA (gestión de horarios educativos)',
+  'Gestión de materias, cursos y docentes',
+  'Planificación y generación de horarios',
+  'Edición y administración de planificaciones',
+  'Historial de planificaciones',
+  'Gestión de disponibilidades y restricciones',
+  'Alojamiento de la información',
+  'Mantenimiento',
+  'Actualizaciones del sistema',
+  'Soporte técnico incluido',
+  'Usuarios institucionales autorizados sin cobro adicional',
+];
+
+const definitions = [
+  { term: 'Cursos', def: 'Cada división o grupo que tiene un horario propio. Por ejemplo, 1.º A y 1.º B son dos cursos diferentes.' },
+  { term: 'Materias', def: 'Cantidad de asignaturas diferentes registradas en el catálogo de la institución. Una materia que se dicta en diez cursos cuenta como una sola.' },
+  { term: 'Docentes', def: 'Cantidad de personas distintas incluidas en la planificación.' },
+  { term: 'Módulos semanales', def: 'Suma de todos los módulos semanales de todos los cursos. Un bloque de dos módulos consecutivos cuenta como dos módulos.' },
+];
+
+// Los ejemplos se calculan con la misma lógica que la calculadora: no se escriben a mano.
+const example1Input = { cursos: 30, materias: 25, docentes: 50, modulos: 1150 };
+const example1 = recommendPlan(example1Input);
+const example2Input = { ...example1Input, docentes: 110 };
+const example2 = recommendPlan(example2Input);
+const previousPlan = example2.plan ? PLANS[PLANS.indexOf(example2.plan) - 1] : null;
+
+const conditions = [
+  'Vigencia: 12 meses.',
+  'Pago anual anticipado.',
+  'Alcance: una institución y una sede.',
+  'Usuarios: sin límite artificial dentro de los usuarios autorizados de la institución.',
+  'Alojamiento, mantenimiento, actualizaciones generales y soporte incluidos.',
+  'Personalizaciones exclusivas, módulos nuevos, integraciones especiales o migraciones complejas se cotizan aparte.',
+  'Importes en dólares estadounidenses (USD) como referencia comercial. Para Argentina, el mecanismo de facturación y conversión a pesos se define en el contrato.',
+];
+---
+<BaseLayout path="/planes/">
+  <PageHero eyebrow="Propuesta institucional" title="Planes institucionales de ERA" lead="Planes anuales por institución y para una única sede. Todos incluyen las mismas funciones: lo único que cambia es la capacidad." />
+
+  <Section tone="alt" class="section--tight">
+    <Callout tone="info" title="Qué aplicaciones cubren hoy los planes">
+      Los planes y precios de esta página están definidos para <a href="/aplicaciones/g-era/">G-ERA</a>. Para <a href="/aplicaciones/m-era/">M-ERA</a> y las aplicaciones que se sumen, consultanos disponibilidad y condiciones: no se asumen incluidas.
+    </Callout>
+  </Section>
+
+  <Section>
+    <PromoBanner />
+    <SectionHeading id="calculadora-titulo" title="Calculá tu plan" lead="Escribí la estructura de tu institución. Te mostramos el plan más chico que cumple los cuatro límites." />
+    <div id="calculadora">
+      <PlanCalculator />
+    </div>
+  </Section>
+
+  <Section tone="alt">
+    <SectionHeading title="Compará los planes" />
+    <div class="plan-grid plan-grid--5">
+      {PLANS.map((plan) => <PlanCard plan={plan} />)}
+    </div>
+    <PlanTable />
+  </Section>
+
+  <Section>
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Qué incluyen todos los planes" />
+        <ul class="check-list">
+          {included.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <SectionHeading title="Cómo se mide cada límite" />
+        <dl class="definition-list">
+          {definitions.map((d) => (
+            <>
+              <dt>{d.term}</dt>
+              <dd>{d.def}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="cream">
+    <div class="two-col">
+      <div>
+        <SectionHeading title="Qué pasa si superás un límite" lead="Los cuatro límites son independientes y se tienen que cumplir todos a la vez. Si tu institución supera cualquiera, corresponde el plan siguiente." />
+        <div class="stack-gap">
+          <div class="example-box">
+            <p>Un colegio con {formatNumber(example1Input.cursos)} cursos, {formatNumber(example1Input.materias)} materias, {formatNumber(example1Input.docentes)} docentes y {formatNumber(example1Input.modulos)} módulos semanales cumple los límites del plan {example1.plan?.name}.</p>
+          </div>
+          {example2.plan && previousPlan && (
+            <div class="example-box">
+              <p>Si ese mismo colegio tuviera {formatNumber(example2Input.docentes)} docentes, aunque cumpla los otros tres límites necesitaría el plan {example2.plan.name}, porque el {previousPlan.name} admite hasta {formatNumber(previousPlan.docentes)} docentes.</p>
+            </div>
+          )}
+        </div>
+      </div>
+      <div>
+        <SectionHeading title="Condiciones" />
+        <ul class="bullet-list">
+          {conditions.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading title="Preguntas sobre planes" />
+    <FaqList ids={[4, 5, 6, 7, 8, 9, 15, 19, 20]} />
+    <p class="section-more"><a class="text-link" href="/preguntas-frecuentes/">Ver todas las preguntas</a></p>
+  </Section>
+
+  <Section tone="dark" class="cta-band">
+    <SectionHeading title="¿No sabés qué plan te corresponde?" lead="Contanos la estructura de tu institución y lo revisamos juntos." />
+    <div class="btn-group">
+      <Button href="/contacto/" variant="accent" size="lg">Solicitar información</Button>
+    </div>
+  </Section>
+</BaseLayout>

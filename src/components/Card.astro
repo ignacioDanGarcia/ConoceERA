@@ -1,0 +1,11 @@
+---
+// Tarjeta visual. Variantes: cream, featured, dark, interactive (§4.8).
+const { variant, interactive = false, class: className = '' } = Astro.props;
+const classes = [
+  'card',
+  variant ? `card--${variant}` : '',
+  interactive ? 'card--interactive' : '',
+  className,
+].filter(Boolean).join(' ');
+---
+<div class={classes}><slot /></div>

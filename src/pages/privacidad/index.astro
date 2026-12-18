@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PageHero from '../../components/PageHero.astro';
+import Callout from '../../components/Callout.astro';
+
+const draftNotice = 'Borrador en revisión. Este texto todavía no fue validado.';
+const pending = '[Pendiente de validación legal]';
+
+const privacy = [
+  { title: '1. Responsable del tratamiento', text: pending },
+  { title: '2. Qué datos se tratan en este sitio', text: 'Este sitio no tiene formularios que envíen datos a nuestros servidores. El armador de mensajes de la página de contacto funciona en tu dispositivo; el mensaje se envía solo si vos decidís hacerlo por correo o WhatsApp.' },
+  { title: '3. Finalidad', text: pending },
+  { title: '4. Base legal', text: pending },
+  { title: '5. Cookies y analítica', text: 'Este sitio no utiliza cookies ni herramientas de analítica.' },
+  { title: '6. Terceros', text: `${pending} Proveedor de alojamiento. Correo y WhatsApp, cuando el usuario decide usarlos.` },
+  { title: '7. Derechos y cómo ejercerlos', text: pending },
+  { title: '8. Conservación', text: pending },
+  { title: '9. Cambios en esta política', text: pending },
+  { title: '10. Contacto', text: pending },
+];
+---
+<BaseLayout path="/privacidad/">
+  <PageHero title="Política de privacidad" />
+
+  <Section>
+    <Callout tone="warning" title="Borrador">{draftNotice}</Callout>
+    {privacy.map((s) => (
+      <div class="legal-block">
+        <h2>{s.title}</h2>
+        <p>{s.text}</p>
+      </div>
+    ))}
+  </Section>
+</BaseLayout>

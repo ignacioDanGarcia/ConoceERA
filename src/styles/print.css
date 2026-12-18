@@ -1,0 +1,43 @@
+/* Hoja de impresión: oculta navegación y acciones, y evita cortes dentro de bloques. */
+@media print {
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .nav-toggle,
+  .btn,
+  .cookie-banner,
+  .form-actions {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .card,
+  .plan-card,
+  .faq-item,
+  .legal-block,
+  .capture-figure {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+}

@@ -1,0 +1,13 @@
+---
+// Logotipo horizontal: isotipo ERA (cuadrado con las letras) + nombre «Conocé ERA».
+import { site } from '../config/site.mjs';
+
+const { showTagline = false, variant = 'default' } = Astro.props;
+---
+<a class={`logo logo--${variant}`} href="/" aria-label={`${site.brand.name} – Inicio`}>
+  <span class="logo__mark" aria-hidden="true">ERA</span>
+  <span class="logo__text">
+    <span class="logo__name">{site.brand.name}</span>
+    {showTagline && <span class="logo__parent">{site.brand.parentLine}</span>}
+  </span>
+</a>

@@ -1,0 +1,14 @@
+---
+// Banda de promoción: se renderiza solo si la promo está activa (pricing.mjs).
+import { PLANS, PROMO, isPromoActive } from '../config/pricing.mjs';
+import { formatUsd } from '../lib/format.mjs';
+
+const plan = PLANS.find((p) => p.id === PROMO.planId);
+---
+{isPromoActive() && plan && (
+  <aside class="promo-banner" aria-label="Promoción de lanzamiento">
+    <p>
+      <strong>{PROMO.label}:</strong> plan {plan.name} a {formatUsd(PROMO.priceUsd)} el primer año para las primeras {PROMO.maxInstitutions} instituciones. Precio regular: {formatUsd(plan.priceUsd)}.
+    </p>
+  </aside>
+)}

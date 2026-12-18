@@ -6,7 +6,7 @@ export const site = {
     tagline: 'Entorno de Recursos Académicos: aplicaciones para instituciones educativas.',
     parentLine: 'Entorno de Recursos Académicos',
   },
-  url: null,          // P-1: dominio final, p. ej. 'https://dominio.ejemplo' (sin barra final)
+  url: 'https://conoceera.onrender.com',          // P-1: dominio final, p. ej. 'https://dominio.ejemplo' (sin barra final)
   locale: 'es-AR',
   contact: {
     email: null,      // P-18: correo comercial real
